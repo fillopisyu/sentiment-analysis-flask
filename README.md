@@ -1,49 +1,53 @@
-# Türkçe Duygu Analizi Web Uygulaması
+# Türkçe Duygu Analizi
 
-Bu proje, Türkçe metinler için duygu analizi (pozitif/negatif) yapan basit bir web uygulamasıdır. **Flask** web çatısı ve **TensorFlow/Keras** ile eğitilmiş bir **GRU** modeli kullanılarak geliştirilmiştir. Kullanıcı arayüzü üzerinden girilen metnin duygu skorunu tahmin eder.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
 
-## 🚀 Kurulum
+Türkçe metinlerin olumlu mu olumsuz mu olduğunu tahmin eden bir web uygulaması. Model, Hepsiburada ürün yorumlarıyla (yaklaşık 243 bin yorum) eğitilmiş bir **GRU** ağıdır; **TensorFlow/Keras** ile eğitilip **Flask** ile sunulur. Arayüze yazdığınız metnin duygu skorunu gösterir.
 
-Projeyi yerel makinenizde kurmak için aşağıdaki adımları izleyin:
+## Kurulum
 
-1.  **Gereksinimler:**
-    * Python 3.8 veya üzeri
-    * Git
+```bash
+git clone https://github.com/fillopisyu/sentiment-analysis-flask.git
+cd sentiment-analysis-flask
 
-2.  **Adımlar:**
-    * Depoyu klonlayın ve dizine gidin:
-      ```bash
-      git clone [https://github.com/](https://github.com/)<kullanici-adin>/<depo-adin>.git
-      cd <depo-adin>
-      ```
-    * (Önerilir) Sanal ortam oluşturup aktifleştirin:
-      ```bash
-      python -m venv venv
-      # Windows: venv\Scripts\activate | Linux/macOS: source venv/bin/activate
-      ```
-    * Gerekli Python kütüphanelerini yükleyin:
-      ```bash
-      pip install tensorflow pandas numpy Flask pytz
-      ```
-    * **Veri Seti ve Yollar:** `hepsiburada.csv` dosyasını `train_sentiment.py` içindeki `csv_path` ile belirtilen konuma yerleştirin (veya betikteki yolu güncelleyin). `output_dir` yolunun (`train_sentiment.py` ve `app.py` içinde) geçerli olduğundan emin olun (veya betiklerdeki yolu güncelleyin).
-      *(Not: Kodda belirtilen varsayılan yollar (`C:\Users\ismsa\...` gibi) sizin sisteminize uymayabilir, kontrol edilmelidir.)*
+python -m venv venv
+# Windows: venv\Scripts\activate   |   macOS/Linux: source venv/bin/activate
 
-## 🧠 Modelin Eğitilmesi (Gerekirse)
+pip install -r requirements.txt
+```
 
-Uygulama, çalışmak için önceden eğitilmiş bir modele ve ilgili dosyalara ihtiyaç duyar (`output/` klasöründeki `.keras`, `.pickle`, `.json` dosyaları).
+## Çalıştırma
 
-* **Eğer projenizde (örneğin `output/` klasöründe) bu dosyalar mevcut değilse** veya modeli farklı verilerle/parametrelerle **yeniden eğitmek istiyorsanız**, aşağıdaki komutu çalıştırın:
-    ```bash
-    python train_sentiment.py
-    ```
-    Bu komut, gerekli dosyaları yapılandırılan `output/` klasörüne üretecektir. Bu işlem veri setinin büyüklüğüne göre zaman alabilir.
-
-* **Eğer gerekli model dosyaları zaten `output/` klasöründe mevcutsa** (örneğin depoyu klonladığınızda geldiyse veya daha önce eğittiyseniz), bu adımı atlayıp doğrudan bir sonraki adıma geçebilirsiniz.
-    *(Not: Büyük model dosyalarının doğrudan Git deposunda tutulması genellikle iyi bir pratik olarak önerilmez.)*
-
-## ▶️ Uygulamanın Çalıştırılması
-
-Gerekli model dosyaları `output/` klasöründe hazır olduğunda, Flask web sunucusunu başlatın:
+Eğitilmiş model `output/` klasöründe hazır geliyor, doğrudan başlatabilirsiniz:
 
 ```bash
 python app.py
+```
+
+Ardından tarayıcıda Flask'ın gösterdiği adrese (varsayılan `http://127.0.0.1:5000/`) gidin.
+
+## Modeli yeniden eğitmek
+
+Modeli farklı parametrelerle eğitmek isterseniz:
+
+```bash
+python train_sentiment.py
+```
+
+Betik `hepsiburada.csv` dosyasını okur, yeni model, tokenizer ve ayar dosyalarını `output/` klasörüne yazar ve sonunda test doğruluğunu ekrana basar. Kelime sayısı, epoch ve batch boyutu gibi ayarlar betiğin başındadır.
+
+## Proje yapısı
+
+```
+app.py              # Flask uygulaması
+train_sentiment.py  # Model eğitimi
+hepsiburada.csv     # Veri seti (Rating, Review)
+output/             # Eğitilmiş model, tokenizer ve ayarlar
+templates/          # Web arayüzü
+```
+
+## Lisans
+
+MIT

@@ -15,10 +15,11 @@ import os
 print("TensorFlow Sürümü:", tf.__version__)
 
 # --- Yapılandırma ---
-# DİKKAT: Bu yolu kendi CSV dosyanızın konumuyla değiştirin!
-csv_path = r'C:\Users\ismsa\OneDrive\Masaüstü\Eğitimler\NLP\SemantikAnalysis\hepsiburada.csv'
-# DİKKAT: Model, tokenizer ve config dosyalarının kaydedileceği yer
-output_dir = r'C:\Users\ismsa\OneDrive\Masaüstü\Eğitimler\NLP\SemantikAnalysis\output' # Çıktı için ayrı bir klasör önerilir
+# Veri seti ve çıktılar bu dosyanın bulunduğu klasöre göre bulunur.
+base_dir = os.path.dirname(os.path.abspath(__file__))
+csv_path = os.path.join(base_dir, 'hepsiburada.csv')
+# Model, tokenizer ve config dosyalarının kaydedileceği yer
+output_dir = os.path.join(base_dir, 'output')
 num_words = 10000  # Kullanılacak maksimum kelime sayısı
 embedding_size = 50 # Kelime vektör boyutu
 epochs = 5         # Eğitim döngüsü sayısı

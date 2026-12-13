@@ -25,9 +25,8 @@ print(f"TensorFlow Sürümü: {tf.__version__}")
 
 
 # --- Yapılandırma ---
-# DİKKAT: Bu yolun, train_sentiment.py'nin çıktıları kaydettiği yerle aynı olduğundan emin olun!
-# Örnek yol: r'C:\Users\KULLANICI_ADINIZ\...' veya projenizin olduğu yer.
-output_dir = r'C:\Users\ismsa\OneDrive\Masaüstü\Eğitimler\NLP\SemantikAnalysis\output' # BU YOLU KONTROL EDİN!
+# Model dosyaları, bu dosyanın yanındaki output/ klasöründen okunur.
+output_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'output')
 model_path = os.path.join(output_dir, 'sentiment_model.keras')
 tokenizer_path = os.path.join(output_dir, 'tokenizer.pickle')
 config_path = os.path.join(output_dir, 'config.json')
