@@ -8,6 +8,8 @@ Türkçe metinlerin olumlu mu olumsuz mu olduğunu tahmin eden bir web uygulamas
 
 ## Kurulum
 
+Gereksinimler: Python 3.9 veya üzeri ve Git.
+
 ```bash
 git clone https://github.com/fillopisyu/sentiment-analysis-flask.git
 cd sentiment-analysis-flask
